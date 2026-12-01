@@ -16,6 +16,7 @@ import type {
   ChainView,
   Health,
   NetworkStats,
+  TxHistory,
   NodeInfo,
   ProverView,
   Note,
@@ -132,6 +133,10 @@ export function getChain(timeoutMs = 8_000): Promise<ChainView> {
 
 export function getStats(): Promise<NetworkStats> {
   return request<NetworkStats>('/stats');
+}
+
+export function getTxHistory(): Promise<TxHistory> {
+  return request<TxHistory>('/stats/transactions');
 }
 
 // ---------------------------------------------------------------------------

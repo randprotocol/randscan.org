@@ -278,7 +278,7 @@
     "openedNotes": {
       "received": "Diterima",
       "sent": "Dikirim",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Disegel oleh kunci ini (pengirim tidak terverifikasi)",
       "openedWithTxKey": "Dibuka dengan kunci tx",
       "unspent": "belum dibelanjakan",
       "spentIn": "dibelanjakan di",
@@ -1231,7 +1231,7 @@
       "other": "{epoch} ({n} blok)"
     },
     "currentLeader": "Leader saat ini",
-    "parameters": "Chain parameters",
+    "parameters": "Parameter chain",
     "facts": {
       "totalSupply": "Total suplai {amount}",
       "supplyUnavailable": "Audit suplai tidak tersedia",
@@ -1310,6 +1310,21 @@
       "baseFeesBurned": "biaya dasar di-burn {amount}",
       "multisigHeld": "akun multisig menyimpan {amount} (diterbitkan {issued})",
       "perpsHeld": "perp menyimpan {amount}"
+    },
+    "txChart": {
+      "label": "Transaksi",
+      "title": "Transaksi sejak genesis",
+      "total": "Total",
+      "perHour": "Per jam",
+      "perDay": "Per hari",
+      "inBucketHour": "{count} pada jam ini",
+      "inBucketDay": "{count} pada hari ini",
+      "totalSoFar": "total {count}",
+      "summary": "{total} transaksi sejak {start}; {bucket} tersibuk mencatat {peak}.",
+      "bucketHour": "jam",
+      "bucketDay": "hari",
+      "empty": "Belum ada transaksi.",
+      "error": "Riwayat transaksi tidak dapat dimuat."
     }
   },
   "blocks": {

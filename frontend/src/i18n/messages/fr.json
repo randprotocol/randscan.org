@@ -282,7 +282,7 @@
     "openedNotes": {
       "received": "Reçue",
       "sent": "Envoyée",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Scellée par cette clé (expéditeur non vérifié)",
       "openedWithTxKey": "Ouverte avec la clé de transaction",
       "unspent": "non dépensée",
       "spentIn": "dépensée dans",
@@ -1253,7 +1253,7 @@
       "other": "{epoch} ({n} blocs)"
     },
     "currentLeader": "Leader actuel",
-    "parameters": "Chain parameters",
+    "parameters": "Paramètres de la chaîne",
     "facts": {
       "totalSupply": "Offre totale {amount}",
       "supplyUnavailable": "Audit de l’offre indisponible",
@@ -1342,6 +1342,21 @@
       "baseFeesBurned": "frais de base détruits {amount}",
       "multisigHeld": "les comptes multisig détiennent {amount} (émis {issued})",
       "perpsHeld": "les Perps détiennent {amount}"
+    },
+    "txChart": {
+      "label": "Transactions",
+      "title": "Transactions depuis la genèse",
+      "total": "Total",
+      "perHour": "Par heure",
+      "perDay": "Par jour",
+      "inBucketHour": "{count} sur cette heure",
+      "inBucketDay": "{count} ce jour-là",
+      "totalSoFar": "{count} au total",
+      "summary": "{total} transactions depuis le {start} ; maximum par {bucket} : {peak}.",
+      "bucketHour": "heure",
+      "bucketDay": "jour",
+      "empty": "Aucune transaction pour le moment.",
+      "error": "Impossible de charger l’historique des transactions."
     }
   },
   "blocks": {

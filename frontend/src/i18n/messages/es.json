@@ -282,7 +282,7 @@
     "openedNotes": {
       "received": "Recibida",
       "sent": "Enviada",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Sellado por esta clave (remitente sin verificar)",
       "openedWithTxKey": "Abierta con la clave de la tx",
       "unspent": "sin gastar",
       "spentIn": "gastada en",
@@ -1253,7 +1253,7 @@
       "other": "{epoch} ({n} bloques)"
     },
     "currentLeader": "Líder actual",
-    "parameters": "Chain parameters",
+    "parameters": "Parámetros de la cadena",
     "facts": {
       "totalSupply": "Suministro total {amount}",
       "supplyUnavailable": "Auditoría del suministro no disponible",
@@ -1342,6 +1342,21 @@
       "baseFeesBurned": "comisiones base quemadas {amount}",
       "multisigHeld": "las cuentas multisig poseen {amount} (emitido {issued})",
       "perpsHeld": "los Perps poseen {amount}"
+    },
+    "txChart": {
+      "label": "Transacciones",
+      "title": "Transacciones desde el génesis",
+      "total": "Total",
+      "perHour": "Por hora",
+      "perDay": "Por día",
+      "inBucketHour": "{count} en esta hora",
+      "inBucketDay": "{count} en este día",
+      "totalSoFar": "{count} en total",
+      "summary": "{total} transacciones desde {start}; el máximo en un intervalo ({bucket}) fue de {peak}.",
+      "bucketHour": "hora",
+      "bucketDay": "día",
+      "empty": "Aún no hay transacciones.",
+      "error": "No se pudo cargar el historial de transacciones."
     }
   },
   "blocks": {

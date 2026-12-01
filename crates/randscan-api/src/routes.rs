@@ -32,6 +32,7 @@ pub fn create_router(state: AppState) -> Router {
         // Read cross-origin by zusd.money (the CORS layer below covers every /api/v1 route).
         .route("/chain", get(handlers::get_chain))
         .route("/stats", get(handlers::get_stats))
+        .route("/stats/transactions", get(handlers::tx_history))
         .route("/blocks", get(handlers::list_blocks))
         .route("/blocks/latest", get(handlers::latest_blocks))
         .route("/blocks/:id", get(handlers::get_block))

@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "base fees burned {amount}",
       "multisigHeld": "multisig accounts hold {amount} (issued {issued})",
       "perpsHeld": "perps hold {amount}"
+    },
+    "txChart": {
+      "label": "Transactions",
+      "title": "Transactions since genesis",
+      "total": "Total",
+      "perHour": "Per hour",
+      "perDay": "Per day",
+      "inBucketHour": "{count} in this hour",
+      "inBucketDay": "{count} on this day",
+      "totalSoFar": "{count} total",
+      "summary": "{total} transactions since {start}; the busiest {bucket} had {peak}.",
+      "bucketHour": "hour",
+      "bucketDay": "day",
+      "empty": "No transactions yet.",
+      "error": "The transaction history could not be loaded."
     }
   },
   "blocks": {

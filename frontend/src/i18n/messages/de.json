@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "Empfangen",
       "sent": "Gesendet",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Mit diesem Schlüssel versiegelt (Absender nicht verifiziert)",
       "openedWithTxKey": "Mit Tx-Schlüssel geöffnet",
       "unspent": "unausgegeben",
       "spentIn": "ausgegeben in",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} Blöcke)"
     },
     "currentLeader": "Aktueller Leader",
-    "parameters": "Chain parameters",
+    "parameters": "Chain-Parameter",
     "facts": {
       "totalSupply": "Gesamtmenge {amount}",
       "supplyUnavailable": "Mengenprüfung nicht verfügbar",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "verbrannte Basisgebühren {amount}",
       "multisigHeld": "Multisig-Accounts halten {amount} (ausgegeben {issued})",
       "perpsHeld": "Perps halten {amount}"
+    },
+    "txChart": {
+      "label": "Transaktionen",
+      "title": "Transaktionen seit Genesis",
+      "total": "Gesamt",
+      "perHour": "Pro Stunde",
+      "perDay": "Pro Tag",
+      "inBucketHour": "{count} in dieser Stunde",
+      "inBucketDay": "{count} an diesem Tag",
+      "totalSoFar": "{count} insgesamt",
+      "summary": "{total} Transaktionen seit {start}; Höchstwert pro {bucket}: {peak}.",
+      "bucketHour": "Stunde",
+      "bucketDay": "Tag",
+      "empty": "Noch keine Transaktionen.",
+      "error": "Der Transaktionsverlauf konnte nicht geladen werden."
     }
   },
   "blocks": {

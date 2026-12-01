@@ -278,7 +278,7 @@
     "openedNotes": {
       "received": "已接收",
       "sent": "已发送",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "由此密钥密封（发送方未经验证）",
       "openedWithTxKey": "已用交易密钥打开",
       "unspent": "未花费",
       "spentIn": "花费于",
@@ -1231,7 +1231,7 @@
       "other": "{epoch}（{n} 个区块）"
     },
     "currentLeader": "当前领导者",
-    "parameters": "Chain parameters",
+    "parameters": "链参数",
     "facts": {
       "totalSupply": "总供应量 {amount}",
       "supplyUnavailable": "供应量审计不可用",
@@ -1310,6 +1310,21 @@
       "baseFeesBurned": "已销毁基础费用 {amount}",
       "multisigHeld": "多签账户持有 {amount}（已发行 {issued}）",
       "perpsHeld": "永续合约持有 {amount}"
+    },
+    "txChart": {
+      "label": "交易",
+      "title": "创世以来的交易",
+      "total": "累计",
+      "perHour": "每小时",
+      "perDay": "每天",
+      "inBucketHour": "本小时 {count} 笔",
+      "inBucketDay": "当天 {count} 笔",
+      "totalSoFar": "累计 {count} 笔",
+      "summary": "自 {start} 以来共 {total} 笔交易；最繁忙的一{bucket}有 {peak} 笔。",
+      "bucketHour": "小时",
+      "bucketDay": "天",
+      "empty": "暂无交易。",
+      "error": "无法加载交易历史。"
     }
   },
   "blocks": {

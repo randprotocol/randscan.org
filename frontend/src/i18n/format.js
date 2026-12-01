@@ -158,6 +158,21 @@ export function makeFormat(tag, words = EN_WORDS) {
       if (hr < 24) return rtf.format(-hr, 'hour');
       return rtf.format(-day, 'day');
     },
+    /** "Nov 21": an axis tick. `timeZone` is for tests. */
+    shortDate: (ms, timeZone) =>
+      Number.isFinite(ms)
+        ? new Date(ms).toLocaleDateString(loc, { month: 'short', day: 'numeric', ...(timeZone ? { timeZone } : {}) })
+        : DASH,
+    /** "Nov 21, 2026, 3 PM": an hour bucket. `timeZone` is for tests. */
+    dateHour: (ms, timeZone) =>
+      Number.isFinite(ms)
+        ? new Date(ms).toLocaleString(loc, {
+            ...dateOpts,
+            hour: 'numeric',
+            ...(isEn ? { hour12: true } : {}),
+            ...(timeZone ? { timeZone } : {}),
+          })
+        : DASH,
     /** `timeZone` is for tests; pages use the viewer's own. */
     dateTime: (ms, timeZone) =>
       Number.isFinite(ms)

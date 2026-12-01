@@ -282,7 +282,7 @@
     "openedNotes": {
       "received": "Ricevuta",
       "sent": "Inviata",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Sigillato da questa chiave (mittente non verificato)",
       "openedWithTxKey": "Aperta con la chiave della tx",
       "unspent": "non spesa",
       "spentIn": "spesa in",
@@ -1253,7 +1253,7 @@
       "other": "{epoch} ({n} blocchi)"
     },
     "currentLeader": "Leader attuale",
-    "parameters": "Chain parameters",
+    "parameters": "Parametri della catena",
     "facts": {
       "totalSupply": "Offerta totale {amount}",
       "supplyUnavailable": "Verifica dell’offerta non disponibile",
@@ -1342,6 +1342,21 @@
       "baseFeesBurned": "commissioni base bruciate {amount}",
       "multisigHeld": "gli account multisig detengono {amount} (emessi {issued})",
       "perpsHeld": "i Perps detengono {amount}"
+    },
+    "txChart": {
+      "label": "Transazioni",
+      "title": "Transazioni dalla genesi",
+      "total": "Totale",
+      "perHour": "Per ora",
+      "perDay": "Per giorno",
+      "inBucketHour": "{count} in quest’ora",
+      "inBucketDay": "{count} in questo giorno",
+      "totalSoFar": "{count} in totale",
+      "summary": "{total} transazioni dal {start}; il picco per {bucket} è stato {peak}.",
+      "bucketHour": "ora",
+      "bucketDay": "giorno",
+      "empty": "Ancora nessuna transazione.",
+      "error": "Impossibile caricare la cronologia delle transazioni."
     }
   },
   "blocks": {

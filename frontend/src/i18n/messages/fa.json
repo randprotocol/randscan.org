@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "دریافت‌شده",
       "sent": "ارسال‌شده",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "مهرشده با این کلید (فرستنده تأیید نشده است)",
       "openedWithTxKey": "باز شده با کلید تراکنش",
       "unspent": "خرج‌نشده",
       "spentIn": "خرج‌شده در",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} بلوک)"
     },
     "currentLeader": "رهبر کنونی",
-    "parameters": "Chain parameters",
+    "parameters": "پارامترهای زنجیره",
     "facts": {
       "totalSupply": "عرضهٔ کل {amount}",
       "supplyUnavailable": "ممیزی عرضه در دسترس نیست",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "کارمزد پایهٔ سوزانده‌شده {amount}",
       "multisigHeld": "حساب‌های چندامضایی {amount} نگه می‌دارند (صادرشده {issued})",
       "perpsHeld": "قراردادهای دائمی {amount} نگه می‌دارند"
+    },
+    "txChart": {
+      "label": "تراکنش‌ها",
+      "title": "تراکنش‌ها از زمان پیدایش",
+      "total": "مجموع",
+      "perHour": "ساعتی",
+      "perDay": "روزانه",
+      "inBucketHour": "{count} در این ساعت",
+      "inBucketDay": "{count} در این روز",
+      "totalSoFar": "مجموع: {count}",
+      "summary": "{total} تراکنش از {start}؛ پرتراکنش‌ترین {bucket} {peak} تراکنش داشت.",
+      "bucketHour": "ساعت",
+      "bucketDay": "روز",
+      "empty": "هنوز تراکنشی وجود ندارد.",
+      "error": "تاریخچهٔ تراکنش‌ها بارگیری نشد."
     }
   },
   "blocks": {

@@ -284,7 +284,7 @@
     "openedNotes": {
       "received": "Otrzymane",
       "sent": "Wysłane",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Zapieczętowane tym kluczem (nadawca niezweryfikowany)",
       "openedWithTxKey": "Otwarte kluczem tx",
       "unspent": "niewydane",
       "spentIn": "wydane w",
@@ -1264,7 +1264,7 @@
       "other": "{epoch} ({n} bloku)"
     },
     "currentLeader": "Bieżący lider",
-    "parameters": "Chain parameters",
+    "parameters": "Parametry łańcucha",
     "facts": {
       "totalSupply": "Całkowita podaż {amount}",
       "supplyUnavailable": "Audyt podaży niedostępny",
@@ -1358,6 +1358,21 @@
       "baseFeesBurned": "spalone opłaty bazowe {amount}",
       "multisigHeld": "konta multisig przechowują {amount} (wyemitowano {issued})",
       "perpsHeld": "perp przechowują {amount}"
+    },
+    "txChart": {
+      "label": "Transakcje",
+      "title": "Transakcje od bloku genesis",
+      "total": "Łącznie",
+      "perHour": "Na godzinę",
+      "perDay": "Na dzień",
+      "inBucketHour": "{count} w tej godzinie",
+      "inBucketDay": "{count} w tym dniu",
+      "totalSoFar": "{count} łącznie",
+      "summary": "Liczba transakcji od {start}: {total}; w szczytowym okresie ({bucket}) było ich {peak}.",
+      "bucketHour": "godzina",
+      "bucketDay": "dzień",
+      "empty": "Brak transakcji.",
+      "error": "Nie udało się wczytać historii transakcji."
     }
   },
   "blocks": {

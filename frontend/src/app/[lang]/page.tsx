@@ -6,6 +6,7 @@ import { BlocksTable, TransactionsTable } from '@/components/Tables';
 import { Hash } from '@/components/Hash';
 import { LiveIndicator, SectionHeading, SectionLabel } from '@/components/States';
 import { SearchBar } from '@/components/SearchBar';
+import { TxChart } from '@/components/TxChart';
 import { useLatestBlocks, useLatestTransactions, usePerps, useRandPrice, useStats, useSupply } from '@/hooks/useApi';
 import { useNewBlocks, useNewTransactions, useStatsUpdates } from '@/hooks/useWebSocket';
 import { TOKEN_SYMBOL } from '@/lib/utils';
@@ -170,13 +171,27 @@ export default function DashboardPage() {
         )}
       </StatsRow>
 
+      {/* Transactions since genesis: the running total, or per hour/day, from /stats/transactions. */}
+      <section className="flex min-w-0 flex-col gap-5 pt-16 lg:pt-24">
+        <SectionHeading
+          index="01"
+          label={t('home.txChart.label')}
+          actions={
+            <L href="/transactions" className="link-arrow">
+              {t('home.viewAll')}
+            </L>
+          }
+        />
+        <TxChart />
+      </section>
+
       {/* Latest blocks + transactions: side by side they show one-line rows and the columns that
           fit half the page (View, Fee and Height are on /blocks and /transactions), so the two
           tables line up row for row (one row height) and end at the same height. */}
       <div className="grid gap-12 py-16 lg:py-24 xl:grid-cols-2 xl:gap-10">
         <section className="flex min-w-0 flex-col gap-5">
           <SectionHeading
-            index="01"
+            index="02"
             label={t('home.latestBlocks')}
             actions={
               <L href="/blocks" className="link-arrow">
@@ -196,7 +211,7 @@ export default function DashboardPage() {
 
         <section className="flex min-w-0 flex-col gap-5">
           <SectionHeading
-            index="02"
+            index="03"
             label={t('home.latestTransactions')}
             actions={
               <L href="/transactions" className="link-arrow">
@@ -217,7 +232,7 @@ export default function DashboardPage() {
 
       {/* Chain parameters: every genesis fact the node reports, one ruled line per group. */}
       <section className="border-t border-border pt-10">
-        <SectionLabel index="03">{t('home.parameters')}</SectionLabel>
+        <SectionLabel index="04">{t('home.parameters')}</SectionLabel>
         <div className="mt-6 divide-y divide-border-soft border-y border-border-soft font-mono text-xs leading-relaxed text-mute [&>p]:py-3.5">
       {stats && (
         <p className="flex flex-wrap items-center gap-x-2">

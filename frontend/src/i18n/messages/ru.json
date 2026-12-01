@@ -284,7 +284,7 @@
     "openedNotes": {
       "received": "Получено",
       "sent": "Отправлено",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "Запечатано этим ключом (отправитель не проверен)",
       "openedWithTxKey": "Открыто ключом транзакции",
       "unspent": "не потрачена",
       "spentIn": "потрачена в",
@@ -1264,7 +1264,7 @@
       "other": "{epoch} ({n} блока)"
     },
     "currentLeader": "Текущий лидер",
-    "parameters": "Chain parameters",
+    "parameters": "Параметры сети",
     "facts": {
       "totalSupply": "Общее предложение {amount}",
       "supplyUnavailable": "Аудит предложения недоступен",
@@ -1358,6 +1358,21 @@
       "baseFeesBurned": "сожжено базовых комиссий: {amount}",
       "multisigHeld": "мультиподписные аккаунты держат {amount} (выпущено {issued})",
       "perpsHeld": "перпы держат {amount}"
+    },
+    "txChart": {
+      "label": "Транзакции",
+      "title": "Транзакции с генезиса",
+      "total": "Всего",
+      "perHour": "По часам",
+      "perDay": "По дням",
+      "inBucketHour": "{count} за этот час",
+      "inBucketDay": "{count} за этот день",
+      "totalSoFar": "Всего: {count}",
+      "summary": "Транзакций с {start}: {total}; самый загруженный {bucket}: {peak}.",
+      "bucketHour": "час",
+      "bucketDay": "день",
+      "empty": "Транзакций пока нет.",
+      "error": "Не удалось загрузить историю транзакций."
     }
   },
   "blocks": {

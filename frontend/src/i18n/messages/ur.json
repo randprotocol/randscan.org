@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "موصول",
       "sent": "بھیجا گیا",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "اس کلید سے سیل کیا گیا (بھیجنے والا غیر تصدیق شدہ)",
       "openedWithTxKey": "tx کی سے کھولا گیا",
       "unspent": "غیر خرچ شدہ",
       "spentIn": "خرچ ہوا اس میں",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} بلاکس)"
     },
     "currentLeader": "موجودہ لیڈر",
-    "parameters": "Chain parameters",
+    "parameters": "چین کے پیرامیٹرز",
     "facts": {
       "totalSupply": "کل سپلائی {amount}",
       "supplyUnavailable": "سپلائی آڈٹ دستیاب نہیں",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "برن شدہ بنیادی فیس {amount}",
       "multisigHeld": "ملٹی سگ اکاؤنٹس میں {amount} ہے (جاری شدہ {issued})",
       "perpsHeld": "پرپس میں {amount} ہے"
+    },
+    "txChart": {
+      "label": "ٹرانزیکشنز",
+      "title": "جینیسس سے اب تک کی ٹرانزیکشنز",
+      "total": "کل",
+      "perHour": "فی گھنٹہ",
+      "perDay": "فی دن",
+      "inBucketHour": "اس گھنٹے میں {count}",
+      "inBucketDay": "اس دن {count}",
+      "totalSoFar": "کل {count}",
+      "summary": "{start} سے اب تک {total} ٹرانزیکشنز؛ سب سے مصروف {bucket} میں تعداد {peak} رہی۔",
+      "bucketHour": "گھنٹے",
+      "bucketDay": "دن",
+      "empty": "ابھی کوئی ٹرانزیکشن نہیں۔",
+      "error": "ٹرانزیکشنز کی تاریخ لوڈ نہیں ہو سکی۔"
     }
   },
   "blocks": {

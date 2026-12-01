@@ -22,6 +22,8 @@ export interface Format {
   connected(seconds: number | null | undefined): string;
   mintWindow(secs: number): string;
   ago(ms: number, now?: number): string;
+  shortDate(ms: number, timeZone?: string): string;
+  dateHour(ms: number, timeZone?: string): string;
   dateTime(ms: number, timeZone?: string): string;
   bridgeUnits(units: string | null | undefined, symbol?: string | null): string;
   bridged(units: string | null | undefined): string;

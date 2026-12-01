@@ -98,3 +98,47 @@ pub async fn get_network_stats(pool: &PgPool) -> Result<NetworkStatsRow> {
     .fetch_one(pool)
     .await?)
 }
+
+/// One bucket of the transaction history: its start (unix ms), the transactions sealed in it, and
+/// the running total up to and including it.
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct TxHistoryRow {
+    pub t: i64,
+    pub count: i64,
+    pub total: i64,
+}
+
+/// Transactions per `bucket_ms` window since genesis, read from `blocks.tx_count` (one row per
+/// block, so this is cheaper than grouping `transactions`). Empty windows are filled with zero so
+/// the series is evenly spaced; the running total is the cumulative sum.
+pub async fn tx_history(pool: &PgPool, bucket_ms: i64) -> Result<Vec<TxHistoryRow>> {
+    Ok(sqlx::query_as::<_, TxHistoryRow>(
+        "WITH b AS (
+             SELECT (timestamp_ms / $1) * $1 AS t, SUM(tx_count)::bigint AS count
+             FROM blocks GROUP BY 1
+         ),
+         span AS (SELECT MIN(t) AS lo, MAX(t) AS hi FROM b),
+         grid AS (SELECT generate_series(lo, hi, $1) AS t FROM span WHERE lo IS NOT NULL)
+         SELECT grid.t, COALESCE(b.count, 0)::bigint AS count,
+                (SUM(COALESCE(b.count, 0)) OVER (ORDER BY grid.t))::bigint AS total
+         FROM grid LEFT JOIN b ON b.t = grid.t
+         ORDER BY grid.t",
+    )
+    .bind(bucket_ms)
+    .fetch_all(pool)
+    .await?)
+}
+
+/// The genesis and head block timestamps (unix ms, read through the height index), `None` before genesis is indexed.
+pub async fn block_time_span(pool: &PgPool) -> Result<Option<(i64, i64)>> {
+    let row: (Option<i64>, Option<i64>) = sqlx::query_as(
+        "SELECT (SELECT timestamp_ms FROM blocks ORDER BY height ASC LIMIT 1),
+                    (SELECT timestamp_ms FROM blocks ORDER BY height DESC LIMIT 1)",
+    )
+    .fetch_one(pool)
+    .await?;
+    Ok(match row {
+        (Some(lo), Some(hi)) => Some((lo, hi)),
+        _ => None,
+    })
+}

@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "प्राप्त",
       "sent": "भेजा गया",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "इस कुंजी से सील किया गया (प्रेषक असत्यापित)",
       "openedWithTxKey": "tx कुंजी से खोला गया",
       "unspent": "अव्ययित",
       "spentIn": "इसमें खर्च हुआ",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} ब्लॉक)"
     },
     "currentLeader": "वर्तमान लीडर",
-    "parameters": "Chain parameters",
+    "parameters": "चेन पैरामीटर",
     "facts": {
       "totalSupply": "कुल आपूर्ति {amount}",
       "supplyUnavailable": "आपूर्ति ऑडिट अनुपलब्ध",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "बर्न किए गए बेस शुल्क {amount}",
       "multisigHeld": "मल्टीसिग खातों में {amount} है (जारी {issued})",
       "perpsHeld": "पर्प में {amount} है"
+    },
+    "txChart": {
+      "label": "लेनदेन",
+      "title": "जेनेसिस से अब तक के लेनदेन",
+      "total": "कुल",
+      "perHour": "प्रति घंटा",
+      "perDay": "प्रति दिन",
+      "inBucketHour": "इस घंटे में {count}",
+      "inBucketDay": "इस दिन {count}",
+      "totalSoFar": "कुल {count}",
+      "summary": "{start} से अब तक {total} लेनदेन; सबसे व्यस्त {bucket}: {peak}।",
+      "bucketHour": "घंटा",
+      "bucketDay": "दिन",
+      "empty": "अभी तक कोई लेनदेन नहीं।",
+      "error": "लेनदेन इतिहास लोड नहीं किया जा सका।"
     }
   },
   "blocks": {

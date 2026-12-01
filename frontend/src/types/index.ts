@@ -895,6 +895,21 @@ export interface ProgramDetail extends ProgramSummary {
 // Network / health
 // ---------------------------------------------------------------------------
 
+/** `GET /stats/transactions`: transactions per bucket since genesis. */
+export interface TxHistoryPoint {
+  /** Bucket start, unix ms. */
+  t: number;
+  count: number;
+  /** Running total since genesis, through the end of the bucket. */
+  total: number;
+}
+
+export interface TxHistory {
+  /** One hour while the chain is up to 30 days old, one day after. */
+  bucket_ms: number;
+  points: TxHistoryPoint[];
+}
+
 export interface NetworkStats {
   chain_id: number;
   symbol: string;

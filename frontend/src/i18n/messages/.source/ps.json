@@ -1126,5 +1126,20 @@
  "home.v080.perpsProved": "905cefcb7e7167cdc4ab3a48af86f4f5d4e2cfd5",
  "home.v080.baseFeesBurned": "04f69f085926e9c11cca09d782e76ff50a3bc734",
  "home.v080.multisigHeld": "a2da436669ea6c57408e9f649da2231290c68030",
- "home.v080.perpsHeld": "dad92791fb9b78a874eac24afbe308eaa8634bcc"
+ "home.v080.perpsHeld": "dad92791fb9b78a874eac24afbe308eaa8634bcc",
+ "components.openedNotes.sentUnverified": "36904e99ee983744b99e9edaeee2940cbc5deaf4",
+ "home.parameters": "2c39aef694013b34843dfe21e4963aaa0412f489",
+ "home.txChart.label": "bbe1dfcf178eb08c33987fcd01b1ad87054fb960",
+ "home.txChart.title": "cc617ede7220e12decf5a95978c7d341928a5b3e",
+ "home.txChart.total": "141df3002c96f20d5190f383e1f744fa82bed26f",
+ "home.txChart.perHour": "34f7ce82ca1548a2fb9ca5ebeb615d3042d9a35f",
+ "home.txChart.perDay": "98e3b552d5fa5ed263f9573fd3ca512e64025d69",
+ "home.txChart.inBucketHour": "a15a5e9557441a9adfb8859abd48f67c3c3a7221",
+ "home.txChart.inBucketDay": "456b4a3ef38eb0743c2d4ffd11c0746142801f5f",
+ "home.txChart.totalSoFar": "94c8e479425ee5c58e881b691d541471356442c0",
+ "home.txChart.summary": "8108ce09fe4b40891a8799fdc7200e315213de6c",
+ "home.txChart.bucketHour": "63b0e45511bec96926a9c65a041bde4c2e7aaac8",
+ "home.txChart.bucketDay": "07513a891488f266313bd33652c5494a94261e87",
+ "home.txChart.empty": "4cdcd67ea172b9eb3281acbb8bcaef1070890569",
+ "home.txChart.error": "22d679be98e216c9fcd192a2ee7eda40123ea28e"
 }

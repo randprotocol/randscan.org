@@ -121,6 +121,7 @@ for v in validators:
 |---|---|
 | `GET /health` | explorer status and indexer lag |
 | `GET /stats` | network statistics |
+| `GET /stats/transactions` | transactions per hour (per day once the chain is over 30 days old) and the running total since genesis; cached for 60 s |
 | `GET /supply` | the node's supply audit (404 on a node that does not serve it) |
 | `GET /perps` | the perps exchange's public state: collateral asset, markets, proved root and height, oracle medians (404 on a chain without a `perps` section) |
 | `GET /price` | the validator set's voted RAND/USD price (404 on a chain without `fees.usd_subsidy`) |

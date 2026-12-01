@@ -278,7 +278,7 @@
     "openedNotes": {
       "received": "受信",
       "sent": "送信",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "この鍵で封緘（送信者は未検証）",
       "openedWithTxKey": "tx キーで開封",
       "unspent": "未使用",
       "spentIn": "使用先",
@@ -1231,7 +1231,7 @@
       "other": "{epoch}({n} ブロック)"
     },
     "currentLeader": "現在のリーダー",
-    "parameters": "Chain parameters",
+    "parameters": "チェーンパラメータ",
     "facts": {
       "totalSupply": "総供給量 {amount}",
       "supplyUnavailable": "供給量の監査は利用できません",
@@ -1310,6 +1310,21 @@
       "baseFeesBurned": "バーンした基本手数料 {amount}",
       "multisigHeld": "マルチシグアカウントの保有額 {amount}（発行額 {issued}）",
       "perpsHeld": "無期限先物の保有額 {amount}"
+    },
+    "txChart": {
+      "label": "トランザクション",
+      "title": "ジェネシス以降のトランザクション",
+      "total": "合計",
+      "perHour": "1時間ごと",
+      "perDay": "1日ごと",
+      "inBucketHour": "この時間に{count}件",
+      "inBucketDay": "この日に{count}件",
+      "totalSoFar": "累計{count}件",
+      "summary": "{start}以降のトランザクションは{total}件で、最も多い{bucket}は{peak}件でした。",
+      "bucketHour": "時間帯",
+      "bucketDay": "日",
+      "empty": "トランザクションはまだありません。",
+      "error": "トランザクション履歴を読み込めませんでした。"
     }
   },
   "blocks": {

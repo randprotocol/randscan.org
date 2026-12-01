@@ -278,7 +278,7 @@
     "openedNotes": {
       "received": "已接收",
       "sent": "已發送",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "由此金鑰封裝（寄件者未經驗證）",
       "openedWithTxKey": "以交易金鑰開啟",
       "unspent": "未花費",
       "spentIn": "花費於",
@@ -1231,7 +1231,7 @@
       "other": "{epoch}（{n} 個區塊）"
     },
     "currentLeader": "目前領導者",
-    "parameters": "Chain parameters",
+    "parameters": "鏈參數",
     "facts": {
       "totalSupply": "總供應量 {amount}",
       "supplyUnavailable": "供應量審計不可用",
@@ -1310,6 +1310,21 @@
       "baseFeesBurned": "已銷毀基本費用 {amount}",
       "multisigHeld": "多簽帳戶持有 {amount}（已發行 {issued}）",
       "perpsHeld": "永續合約持有 {amount}"
+    },
+    "txChart": {
+      "label": "交易",
+      "title": "自創世以來的交易",
+      "total": "總計",
+      "perHour": "每小時",
+      "perDay": "每日",
+      "inBucketHour": "此小時內 {count}",
+      "inBucketDay": "當日 {count}",
+      "totalSoFar": "累計 {count}",
+      "summary": "自 {start} 起共有 {total} 筆交易；最繁忙的{bucket}有 {peak} 筆。",
+      "bucketHour": "一小時",
+      "bucketDay": "一天",
+      "empty": "暫無交易。",
+      "error": "無法載入交易記錄。"
     }
   },
   "blocks": {

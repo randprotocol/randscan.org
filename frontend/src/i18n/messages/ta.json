@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "பெறப்பட்டது",
       "sent": "அனுப்பப்பட்டது",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "இந்தத் திறவுகோலால் முத்திரையிடப்பட்டது (அனுப்புநர் சரிபார்க்கப்படவில்லை)",
       "openedWithTxKey": "பரிவர்த்தனை விசையால் திறக்கப்பட்டது",
       "unspent": "செலவிடப்படாதது",
       "spentIn": "செலவிடப்பட்டது:",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} பிளாக்குகள்)"
     },
     "currentLeader": "தற்போதைய தலைவர்",
-    "parameters": "Chain parameters",
+    "parameters": "சங்கிலி அளவுருக்கள்",
     "facts": {
       "totalSupply": "மொத்த வழங்கல் {amount}",
       "supplyUnavailable": "வழங்கல் தணிக்கை கிடைக்கவில்லை",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "எரிக்கப்பட்ட அடிப்படைக் கட்டணங்கள் {amount}",
       "multisigHeld": "மல்டிசிக் கணக்குகளில் {amount} உள்ளது (வெளியிடப்பட்டது {issued})",
       "perpsHeld": "பெர்ப்களில் {amount} உள்ளது"
+    },
+    "txChart": {
+      "label": "பரிவர்த்தனைகள்",
+      "title": "ஜெனிசிஸ் முதல் பரிவர்த்தனைகள்",
+      "total": "மொத்தம்",
+      "perHour": "மணிநேர வாரியாக",
+      "perDay": "நாள் வாரியாக",
+      "inBucketHour": "இந்த மணிநேரத்தில் {count}",
+      "inBucketDay": "இந்த நாளில் {count}",
+      "totalSoFar": "மொத்தம் {count}",
+      "summary": "{start} முதல் {total} பரிவர்த்தனைகள்; மிகவும் பரபரப்பான {bucket} {peak} பரிவர்த்தனைகளைக் கண்டது.",
+      "bucketHour": "மணிநேரம்",
+      "bucketDay": "நாள்",
+      "empty": "இதுவரை பரிவர்த்தனைகள் இல்லை.",
+      "error": "பரிவர்த்தனை வரலாற்றை ஏற்ற முடியவில்லை."
     }
   },
   "blocks": {

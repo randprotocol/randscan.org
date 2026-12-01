@@ -288,7 +288,7 @@
     "openedNotes": {
       "received": "مستلَمة",
       "sent": "مرسَلة",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "مختومة بهذا المفتاح (لم يتم التحقق من المرسل)",
       "openedWithTxKey": "فُتحت بمفتاح المعاملة",
       "unspent": "غير مُنفَقة",
       "spentIn": "أُنفقت في",
@@ -1286,7 +1286,7 @@
       "other": "{epoch} ({n} كتلة)"
     },
     "currentLeader": "القائد الحالي",
-    "parameters": "Chain parameters",
+    "parameters": "معاملات السلسلة",
     "facts": {
       "totalSupply": "إجمالي المعروض {amount}",
       "supplyUnavailable": "تدقيق المعروض غير متاح",
@@ -1390,6 +1390,21 @@
       "baseFeesBurned": "الرسوم الأساسية المحروقة {amount}",
       "multisigHeld": "تحتفظ الحسابات متعددة التوقيع بـ {amount} (المُصدَر {issued})",
       "perpsHeld": "تحتفظ العقود الدائمة بـ {amount}"
+    },
+    "txChart": {
+      "label": "المعاملات",
+      "title": "المعاملات منذ كتلة التكوين",
+      "total": "الإجمالي",
+      "perHour": "لكل ساعة",
+      "perDay": "لكل يوم",
+      "inBucketHour": "{count} في هذه الساعة",
+      "inBucketDay": "{count} في هذا اليوم",
+      "totalSoFar": "{count} إجمالاً",
+      "summary": "{total} من المعاملات منذ {start}؛ وفي ذروة النشاط خلال {bucket} واحد من الزمن سُجّل {peak}.",
+      "bucketHour": "ساعة",
+      "bucketDay": "يوم",
+      "empty": "لا توجد معاملات بعد.",
+      "error": "تعذّر تحميل سجل المعاملات."
     }
   },
   "blocks": {

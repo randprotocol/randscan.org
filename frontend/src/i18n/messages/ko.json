@@ -278,7 +278,7 @@
     "openedNotes": {
       "received": "수신",
       "sent": "발신",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "이 키로 봉인됨(발신자 미확인)",
       "openedWithTxKey": "트랜잭션 키로 열람됨",
       "unspent": "미사용",
       "spentIn": "사용된 위치",
@@ -1231,7 +1231,7 @@
       "other": "{epoch} (블록 {n}개)"
     },
     "currentLeader": "현재 리더",
-    "parameters": "Chain parameters",
+    "parameters": "체인 매개변수",
     "facts": {
       "totalSupply": "총 공급량 {amount}",
       "supplyUnavailable": "공급량 감사를 사용할 수 없음",
@@ -1310,6 +1310,21 @@
       "baseFeesBurned": "소각된 기본 수수료 {amount}",
       "multisigHeld": "멀티시그 계정 보유액 {amount} (발행 {issued})",
       "perpsHeld": "무기한 선물 보유액 {amount}"
+    },
+    "txChart": {
+      "label": "트랜잭션",
+      "title": "제네시스 이후 트랜잭션",
+      "total": "누적",
+      "perHour": "시간별",
+      "perDay": "일별",
+      "inBucketHour": "이 시간에 {count}건",
+      "inBucketDay": "이날 {count}건",
+      "totalSoFar": "누적 {count}건",
+      "summary": "{start} 이후 트랜잭션은 총 {total}건이며, 가장 많았던 {bucket}에는 {peak}건이었습니다.",
+      "bucketHour": "시간",
+      "bucketDay": "날",
+      "empty": "아직 트랜잭션이 없습니다.",
+      "error": "트랜잭션 기록을 불러올 수 없습니다."
     }
   },
   "blocks": {

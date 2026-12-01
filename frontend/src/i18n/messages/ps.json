@@ -280,7 +280,7 @@
     "openedNotes": {
       "received": "ترلاسه شوي",
       "sent": "لېږل شوي",
-      "sentUnverified": "Sealed by this key (sender unverified)",
+      "sentUnverified": "په دې کیلۍ مهر شوی (لېږونکی تایید شوی نه دی)",
       "openedWithTxKey": "د راکړې ورکړې په کیلي پرانیستل شوی",
       "unspent": "نه دی لګول شوی",
       "spentIn": "لګول شوی په",
@@ -1242,7 +1242,7 @@
       "other": "{epoch} ({n} بلاکونه)"
     },
     "currentLeader": "اوسنی مشر",
-    "parameters": "Chain parameters",
+    "parameters": "د ځنځیر پارامترونه",
     "facts": {
       "totalSupply": "ټول عرضه {amount}",
       "supplyUnavailable": "د عرضې پلټنه شتون نه لري",
@@ -1326,6 +1326,21 @@
       "baseFeesBurned": "سوځول شوي بنسټیز فیسونه {amount}",
       "multisigHeld": "د څو‌لاسلیکي حسابونه {amount} لري (خپاره شوي {issued})",
       "perpsHeld": "پرپونه {amount} لري"
+    },
+    "txChart": {
+      "label": "معاملې",
+      "title": "له genesis راهیسې معاملې",
+      "total": "ټولټال",
+      "perHour": "په هر ساعت",
+      "perDay": "په هره ورځ",
+      "inBucketHour": "په دې ساعت کې {count}",
+      "inBucketDay": "په دې ورځ {count}",
+      "totalSoFar": "ټولټال {count}",
+      "summary": "له {start} راهیسې {total} معاملې؛ د اوج په {bucket} کې {peak} معاملې وې.",
+      "bucketHour": "ساعت",
+      "bucketDay": "ورځ",
+      "empty": "تر اوسه هېڅ معامله نشته.",
+      "error": "د معاملو تاریخچه بار نه شوه."
     }
   },
   "blocks": {

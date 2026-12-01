@@ -17,6 +17,7 @@ import type {
   ChainView,
   Health,
   NetworkStats,
+  TxHistory,
   NodeInfo,
   ProverView,
   Note,
@@ -66,6 +67,14 @@ export function useChain(config?: SWRConfiguration): SWRResponse<ChainView> {
     refreshInterval: POLL_MS,
     revalidateOnFocus: true,
     shouldRetryOnError: false,
+    ...config,
+  });
+}
+
+export function useTxHistory(config?: SWRConfiguration): SWRResponse<TxHistory> {
+  return useSWR<TxHistory>('stats/transactions', api.getTxHistory, {
+    ...defaultConfig,
+    refreshInterval: 60_000,
     ...config,
   });
 }

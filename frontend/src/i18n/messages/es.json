@@ -1345,7 +1345,7 @@
     },
     "txChart": {
       "label": "Transacciones",
-      "title": "Transacciones desde el génesis",
+      "title": "Transacciones desde el lanzamiento de la testnet",
       "total": "Total",
       "perHour": "Por hora",
       "perDay": "Por día",

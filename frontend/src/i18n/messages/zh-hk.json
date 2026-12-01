@@ -1313,7 +1313,7 @@
     },
     "txChart": {
       "label": "交易",
-      "title": "自創世以來的交易",
+      "title": "自 testnet 上線以來的交易",
       "total": "總計",
       "perHour": "每小時",
       "perDay": "每日",

@@ -1313,7 +1313,7 @@
     },
     "txChart": {
       "label": "Transaksi",
-      "title": "Transaksi sejak genesis",
+      "title": "Transaksi sejak testnet aktif",
       "total": "Total",
       "perHour": "Per jam",
       "perDay": "Per hari",

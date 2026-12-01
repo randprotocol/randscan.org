@@ -26,7 +26,7 @@ function niceTicks(max: number): number[] {
 }
 
 /**
- * Transactions since genesis: the running total (default) or the per-bucket count, one series at a
+ * Transactions since testnet live: the running total (default) or the per-bucket count, one series at a
  * time on one axis, ink on the page's surface, with a crosshair that reads out the hovered bucket.
  */
 export function TxChart() {

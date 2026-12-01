@@ -1313,7 +1313,7 @@
     },
     "txChart": {
       "label": "트랜잭션",
-      "title": "제네시스 이후 트랜잭션",
+      "title": "testnet 출시 이후 트랜잭션",
       "total": "누적",
       "perHour": "시간별",
       "perDay": "일별",

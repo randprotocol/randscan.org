@@ -1329,7 +1329,7 @@
     },
     "txChart": {
       "label": "Transaktionen",
-      "title": "Transaktionen seit Genesis",
+      "title": "Transaktionen seit dem Testnet-Start",
       "total": "Gesamt",
       "perHour": "Pro Stunde",
       "perDay": "Pro Tag",

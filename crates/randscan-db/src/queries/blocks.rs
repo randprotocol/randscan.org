@@ -38,7 +38,7 @@ pub async fn insert_block(conn: &mut PgConnection, b: &NewBlock<'_>) -> Result<(
 
 pub async fn get_block_by_height(pool: &PgPool, height: i64) -> Result<Option<BlockRow>> {
     let sql = format!("SELECT {COLS} FROM blocks WHERE height = $1");
-    Ok(sqlx::query_as::<_, BlockRow>(&sql)
+    Ok(sqlx::query_as::<_, BlockRow>(sqlx::AssertSqlSafe(sql))
         .bind(height)
         .fetch_optional(pool)
         .await?)
@@ -46,7 +46,7 @@ pub async fn get_block_by_height(pool: &PgPool, height: i64) -> Result<Option<Bl
 
 pub async fn get_block_by_hash(pool: &PgPool, hash: &str) -> Result<Option<BlockRow>> {
     let sql = format!("SELECT {COLS} FROM blocks WHERE hash = $1");
-    Ok(sqlx::query_as::<_, BlockRow>(&sql)
+    Ok(sqlx::query_as::<_, BlockRow>(sqlx::AssertSqlSafe(sql))
         .bind(hash)
         .fetch_optional(pool)
         .await?)
@@ -63,7 +63,7 @@ pub async fn get_block_hash_at(pool: &PgPool, height: i64) -> Result<Option<Stri
 
 pub async fn get_latest_blocks(pool: &PgPool, limit: i64) -> Result<Vec<BlockRow>> {
     let sql = format!("SELECT {COLS} FROM blocks ORDER BY height DESC LIMIT $1");
-    Ok(sqlx::query_as::<_, BlockRow>(&sql)
+    Ok(sqlx::query_as::<_, BlockRow>(sqlx::AssertSqlSafe(sql))
         .bind(limit)
         .fetch_all(pool)
         .await?)
@@ -78,7 +78,7 @@ pub async fn list_blocks(
     let sql = format!(
         "SELECT {COLS} FROM blocks WHERE ($1::text IS NULL OR proposer = $1) ORDER BY height DESC LIMIT $2 OFFSET $3"
     );
-    Ok(sqlx::query_as::<_, BlockRow>(&sql)
+    Ok(sqlx::query_as::<_, BlockRow>(sqlx::AssertSqlSafe(sql))
         .bind(proposer)
         .bind(limit)
         .bind(offset)

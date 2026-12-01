@@ -106,10 +106,12 @@ pub async fn get_note_envelopes_for_tx(pool: &PgPool, hash: &str) -> Result<Vec<
                         UNION SELECT fee_cm FROM transactions WHERE hash = $1 AND fee_cm IS NOT NULL)
          ORDER BY n.leaf_index"
     );
-    Ok(sqlx::query_as::<_, NoteEnvelopeRow>(&sql)
-        .bind(hash)
-        .fetch_all(pool)
-        .await?)
+    Ok(
+        sqlx::query_as::<_, NoteEnvelopeRow>(sqlx::AssertSqlSafe(sql))
+            .bind(hash)
+            .fetch_all(pool)
+            .await?,
+    )
 }
 
 /// A page of leaves with envelopes from `from_leaf` upwards (for a history scan in the browser).
@@ -122,11 +124,13 @@ pub async fn list_note_envelopes(
         "SELECT {ENVELOPE_COLS} FROM notes n LEFT JOIN transactions t ON t.hash = n.tx_hash
          WHERE n.leaf_index >= $1 ORDER BY n.leaf_index LIMIT $2"
     );
-    Ok(sqlx::query_as::<_, NoteEnvelopeRow>(&sql)
-        .bind(from_leaf)
-        .bind(limit)
-        .fetch_all(pool)
-        .await?)
+    Ok(
+        sqlx::query_as::<_, NoteEnvelopeRow>(sqlx::AssertSqlSafe(sql))
+            .bind(from_leaf)
+            .bind(limit)
+            .fetch_all(pool)
+            .await?,
+    )
 }
 
 /// Link notes of `height` to the transactions that created them (for leaves fetched before the
@@ -146,7 +150,7 @@ pub async fn link_notes_at(conn: &mut PgConnection, height: i64) -> Result<()> {
 
 pub async fn list_notes(pool: &PgPool, offset: i64, limit: i64) -> Result<Vec<NoteRow>> {
     let sql = format!("SELECT {NOTE_COLS} FROM notes ORDER BY leaf_index DESC LIMIT $1 OFFSET $2");
-    Ok(sqlx::query_as::<_, NoteRow>(&sql)
+    Ok(sqlx::query_as::<_, NoteRow>(sqlx::AssertSqlSafe(sql))
         .bind(limit)
         .bind(offset)
         .fetch_all(pool)
@@ -161,7 +165,7 @@ pub async fn count_notes(pool: &PgPool) -> Result<i64> {
 
 pub async fn get_note_by_cm(pool: &PgPool, cm: &str) -> Result<Option<NoteRow>> {
     let sql = format!("SELECT {NOTE_COLS} FROM notes WHERE cm = $1");
-    Ok(sqlx::query_as::<_, NoteRow>(&sql)
+    Ok(sqlx::query_as::<_, NoteRow>(sqlx::AssertSqlSafe(sql))
         .bind(cm)
         .fetch_optional(pool)
         .await?)
@@ -169,7 +173,7 @@ pub async fn get_note_by_cm(pool: &PgPool, cm: &str) -> Result<Option<NoteRow>> 
 
 pub async fn get_note_by_index(pool: &PgPool, leaf_index: i64) -> Result<Option<NoteRow>> {
     let sql = format!("SELECT {NOTE_COLS} FROM notes WHERE leaf_index = $1");
-    Ok(sqlx::query_as::<_, NoteRow>(&sql)
+    Ok(sqlx::query_as::<_, NoteRow>(sqlx::AssertSqlSafe(sql))
         .bind(leaf_index)
         .fetch_optional(pool)
         .await?)

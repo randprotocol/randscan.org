@@ -45,7 +45,7 @@ async fn clean_pool() -> Option<(PgPool, tokio::sync::MutexGuard<'static, ()>)> 
         .expect("connect to DATABASE_URL");
     run_migrations(&pool).await.expect("migrations");
     for t in CHAIN_TABLES {
-        sqlx::query(&format!("TRUNCATE {t} CASCADE"))
+        sqlx::query(sqlx::AssertSqlSafe(format!("TRUNCATE {t} CASCADE")))
             .execute(&pool)
             .await
             .unwrap();

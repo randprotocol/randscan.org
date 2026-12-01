@@ -42,7 +42,7 @@ pub async fn insert_program(conn: &mut PgConnection, p: &NewProgram<'_>) -> Resu
 
 pub async fn get_program(pool: &PgPool, id: &str) -> Result<Option<ProgramRow>> {
     let sql = format!("{SELECT} WHERE p.id = $1");
-    Ok(sqlx::query_as::<_, ProgramRow>(&sql)
+    Ok(sqlx::query_as::<_, ProgramRow>(sqlx::AssertSqlSafe(sql))
         .bind(id)
         .fetch_optional(pool)
         .await?)
@@ -50,7 +50,7 @@ pub async fn get_program(pool: &PgPool, id: &str) -> Result<Option<ProgramRow>> 
 
 pub async fn list_programs(pool: &PgPool, offset: i64, limit: i64) -> Result<Vec<ProgramRow>> {
     let sql = format!("{SELECT} ORDER BY p.deployed_at_height DESC LIMIT $1 OFFSET $2");
-    Ok(sqlx::query_as::<_, ProgramRow>(&sql)
+    Ok(sqlx::query_as::<_, ProgramRow>(sqlx::AssertSqlSafe(sql))
         .bind(limit)
         .bind(offset)
         .fetch_all(pool)

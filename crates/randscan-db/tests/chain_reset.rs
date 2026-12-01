@@ -24,7 +24,7 @@ async fn reset_chain_data_truncates_chain_tables_and_keeps_users() {
     // One block with a bridge_burn (the chain-14 single hidden-asset bundle: four slots, its
     // `burn_a`/`burn_asset` carrying the redemption), one tree leaf, and a user that must survive.
     for t in CHAIN_TABLES {
-        sqlx::query(&format!("TRUNCATE {t} CASCADE"))
+        sqlx::query(sqlx::AssertSqlSafe(format!("TRUNCATE {t} CASCADE")))
             .execute(&mut *conn)
             .await
             .unwrap();
@@ -175,7 +175,7 @@ async fn reset_chain_data_truncates_chain_tables_and_keeps_users() {
     );
 
     for t in CHAIN_TABLES {
-        let n: i64 = sqlx::query_scalar(&format!("SELECT count(*) FROM {t}"))
+        let n: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(format!("SELECT count(*) FROM {t}")))
             .fetch_one(&mut *conn)
             .await
             .unwrap();

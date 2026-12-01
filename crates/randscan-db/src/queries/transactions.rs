@@ -238,7 +238,7 @@ pub async fn insert_receipt(
 
 pub async fn get_transaction(pool: &PgPool, hash: &str) -> Result<Option<TxDetailRow>> {
     let sql = format!("SELECT {TX_DETAIL_COLS} FROM transactions WHERE hash = $1");
-    Ok(sqlx::query_as::<_, TxDetailRow>(&sql)
+    Ok(sqlx::query_as::<_, TxDetailRow>(sqlx::AssertSqlSafe(sql))
         .bind(hash)
         .fetch_optional(pool)
         .await?)
@@ -246,7 +246,7 @@ pub async fn get_transaction(pool: &PgPool, hash: &str) -> Result<Option<TxDetai
 
 pub async fn get_transaction_summary(pool: &PgPool, hash: &str) -> Result<Option<TxRow>> {
     let sql = format!("SELECT {TX_COLS} FROM transactions WHERE hash = $1");
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(hash)
         .fetch_optional(pool)
         .await?)
@@ -264,7 +264,7 @@ pub async fn get_receipt(pool: &PgPool, tx_hash: &str) -> Result<Option<ReceiptR
 pub async fn get_transactions_for_block(pool: &PgPool, block_hash: &str) -> Result<Vec<TxRow>> {
     let sql =
         format!("SELECT {TX_COLS} FROM transactions WHERE block_hash = $1 ORDER BY tx_index ASC");
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(block_hash)
         .fetch_all(pool)
         .await?)
@@ -273,7 +273,7 @@ pub async fn get_transactions_for_block(pool: &PgPool, block_hash: &str) -> Resu
 pub async fn get_latest_transactions(pool: &PgPool, limit: i64) -> Result<Vec<TxRow>> {
     let sql =
         format!("SELECT {TX_COLS} FROM transactions ORDER BY height DESC, tx_index DESC LIMIT $1");
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(limit)
         .fetch_all(pool)
         .await?)
@@ -301,7 +301,7 @@ pub async fn list_transactions(
         "SELECT {TX_COLS} FROM transactions WHERE {FILTER_WHERE}
          ORDER BY height DESC, tx_index DESC LIMIT $5 OFFSET $6"
     );
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(f.kind)
         .bind(f.height)
         .bind(f.validator)
@@ -314,7 +314,7 @@ pub async fn list_transactions(
 
 pub async fn count_transactions(pool: &PgPool, f: &TxFilter<'_>) -> Result<i64> {
     let sql = format!("SELECT COUNT(*) FROM transactions WHERE {FILTER_WHERE}");
-    Ok(sqlx::query_scalar(&sql)
+    Ok(sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
         .bind(f.kind)
         .bind(f.height)
         .bind(f.validator)
@@ -328,7 +328,7 @@ pub async fn list_program_calls(pool: &PgPool, program: &str, limit: i64) -> Res
     let sql = format!(
         "SELECT {TX_COLS} FROM transactions WHERE kind IN ('call', 'invoke') AND program_id = $1 ORDER BY height DESC, tx_index DESC LIMIT $2"
     );
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(program)
         .bind(limit)
         .fetch_all(pool)
@@ -343,7 +343,7 @@ pub async fn find_transaction_by_commitment(pool: &PgPool, cm: &str) -> Result<O
          WHERE commitment_1 = $1 OR commitment_2 = $1 OR commitment_3 = $1 OR commitment_4 = $1
             OR cm = $1 OR derived_cm = $1 OR $1 = ANY(payout_cms) OR fee_cm = $1 LIMIT 1"
     );
-    Ok(sqlx::query_as::<_, TxRow>(&sql)
+    Ok(sqlx::query_as::<_, TxRow>(sqlx::AssertSqlSafe(sql))
         .bind(cm)
         .fetch_optional(pool)
         .await?)

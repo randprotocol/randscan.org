@@ -106,9 +106,11 @@ pub async fn reset_chain_data(conn: &mut PgConnection, chain_id: i64) -> Result<
     let tables = CHAIN_TABLES.join(", ");
     sqlx::query("BEGIN").execute(&mut *conn).await?;
     let result: Result<()> = async {
-        sqlx::query(&format!("TRUNCATE {tables} RESTART IDENTITY CASCADE"))
-            .execute(&mut *conn)
-            .await?;
+        sqlx::query(sqlx::AssertSqlSafe(format!(
+            "TRUNCATE {tables} RESTART IDENTITY CASCADE"
+        )))
+        .execute(&mut *conn)
+        .await?;
         // The wiped database belongs to no chain until the caller records the new one; if that
         // never happens the indexer's next first pass takes the node's identity.
         sqlx::query("DELETE FROM chain_meta")

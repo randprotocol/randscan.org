@@ -52,14 +52,14 @@ pub async fn replace_validators(conn: &mut PgConnection, set: &[NewValidator]) -
 
 pub async fn list_validators(pool: &PgPool) -> Result<Vec<ValidatorRow>> {
     let sql = format!("{SELECT} ORDER BY v.sort_index ASC");
-    Ok(sqlx::query_as::<_, ValidatorRow>(&sql)
+    Ok(sqlx::query_as::<_, ValidatorRow>(sqlx::AssertSqlSafe(sql))
         .fetch_all(pool)
         .await?)
 }
 
 pub async fn get_validator(pool: &PgPool, address: &str) -> Result<Option<ValidatorRow>> {
     let sql = format!("{SELECT} WHERE v.address = $1");
-    Ok(sqlx::query_as::<_, ValidatorRow>(&sql)
+    Ok(sqlx::query_as::<_, ValidatorRow>(sqlx::AssertSqlSafe(sql))
         .bind(address)
         .fetch_optional(pool)
         .await?)

@@ -202,7 +202,7 @@ async fn run_migrations_locked(conn: &mut sqlx::PgConnection) -> Result<()> {
         // "implementation of `Executor` is not general enough"), because `RawSql`'s
         // `Execute` impl is generic over every `Database`, not just `Postgres`.
         if let Err(e) =
-            <&mut sqlx::PgConnection as sqlx::Executor>::execute(&mut *conn, sqlx::raw_sql(sql))
+            <&mut sqlx::PgConnection as sqlx::Executor>::execute(&mut *conn, sqlx::raw_sql(*sql))
                 .await
         {
             let _ = sqlx::query("ROLLBACK").execute(&mut *conn).await;

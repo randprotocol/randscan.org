@@ -253,7 +253,7 @@ async fn migration_15_adopts_the_indexed_chain() {
         .connect(&maintenance_url)
         .await
         .expect("connect to maintenance database");
-    sqlx::query(&format!("CREATE DATABASE {scratch_db}"))
+    sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {scratch_db}")))
         .execute(&admin_pool)
         .await
         .expect("create scratch database");
@@ -305,10 +305,12 @@ async fn migration_15_adopts_the_indexed_chain() {
     );
 
     pool.close().await;
-    sqlx::query(&format!("DROP DATABASE IF EXISTS {scratch_db}"))
-        .execute(&admin_pool)
-        .await
-        .expect("drop scratch database");
+    sqlx::query(sqlx::AssertSqlSafe(format!(
+        "DROP DATABASE IF EXISTS {scratch_db}"
+    )))
+    .execute(&admin_pool)
+    .await
+    .expect("drop scratch database");
 }
 
 #[tokio::test]
@@ -330,7 +332,7 @@ async fn concurrent_migrations_do_not_race() {
         .connect(&maintenance_url)
         .await
         .expect("connect to maintenance database");
-    sqlx::query(&format!("CREATE DATABASE {scratch_db}"))
+    sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {scratch_db}")))
         .execute(&admin_pool)
         .await
         .expect("create scratch database");
@@ -362,10 +364,12 @@ async fn concurrent_migrations_do_not_race() {
     );
 
     pool.close().await;
-    sqlx::query(&format!("DROP DATABASE IF EXISTS {scratch_db}"))
-        .execute(&admin_pool)
-        .await
-        .expect("drop scratch database");
+    sqlx::query(sqlx::AssertSqlSafe(format!(
+        "DROP DATABASE IF EXISTS {scratch_db}"
+    )))
+    .execute(&admin_pool)
+    .await
+    .expect("drop scratch database");
 }
 
 #[tokio::test]

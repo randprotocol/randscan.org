@@ -23,7 +23,7 @@ type SessionUserRow = (
 pub async fn create_user(pool: &PgPool, email: &str, password_hash: &str) -> Result<UserRow> {
     let sql =
         format!("INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING {USER_COLS}");
-    Ok(sqlx::query_as::<_, UserRow>(&sql)
+    Ok(sqlx::query_as::<_, UserRow>(sqlx::AssertSqlSafe(sql))
         .bind(email)
         .bind(password_hash)
         .fetch_one(pool)
@@ -32,7 +32,7 @@ pub async fn create_user(pool: &PgPool, email: &str, password_hash: &str) -> Res
 
 pub async fn get_user_by_email(pool: &PgPool, email: &str) -> Result<Option<UserRow>> {
     let sql = format!("SELECT {USER_COLS} FROM users WHERE email = $1");
-    Ok(sqlx::query_as::<_, UserRow>(&sql)
+    Ok(sqlx::query_as::<_, UserRow>(sqlx::AssertSqlSafe(sql))
         .bind(email)
         .fetch_optional(pool)
         .await?)
@@ -40,7 +40,7 @@ pub async fn get_user_by_email(pool: &PgPool, email: &str) -> Result<Option<User
 
 pub async fn get_user(pool: &PgPool, id: i64) -> Result<Option<UserRow>> {
     let sql = format!("SELECT {USER_COLS} FROM users WHERE id = $1");
-    Ok(sqlx::query_as::<_, UserRow>(&sql)
+    Ok(sqlx::query_as::<_, UserRow>(sqlx::AssertSqlSafe(sql))
         .bind(id)
         .fetch_optional(pool)
         .await?)
@@ -161,7 +161,7 @@ pub async fn list_api_keys(pool: &PgPool, user_id: i64) -> Result<Vec<ApiKeyRow>
     let sql = format!(
         "SELECT {KEY_COLS} FROM api_keys WHERE user_id = $1 ORDER BY created_at DESC, id DESC"
     );
-    Ok(sqlx::query_as::<_, ApiKeyRow>(&sql)
+    Ok(sqlx::query_as::<_, ApiKeyRow>(sqlx::AssertSqlSafe(sql))
         .bind(user_id)
         .fetch_all(pool)
         .await?)
@@ -186,7 +186,7 @@ pub async fn create_api_key(
     let sql = format!(
         "INSERT INTO api_keys (user_id, name, prefix, key_hash) VALUES ($1, $2, $3, $4) RETURNING {KEY_COLS}"
     );
-    Ok(sqlx::query_as::<_, ApiKeyRow>(&sql)
+    Ok(sqlx::query_as::<_, ApiKeyRow>(sqlx::AssertSqlSafe(sql))
         .bind(user_id)
         .bind(name)
         .bind(prefix)
@@ -209,7 +209,7 @@ pub async fn revoke_api_key(pool: &PgPool, user_id: i64, id: i64) -> Result<bool
 
 pub async fn get_active_api_key(pool: &PgPool, key_hash: &str) -> Result<Option<ApiKeyRow>> {
     let sql = format!("SELECT {KEY_COLS} FROM api_keys WHERE key_hash = $1 AND revoked_at IS NULL");
-    Ok(sqlx::query_as::<_, ApiKeyRow>(&sql)
+    Ok(sqlx::query_as::<_, ApiKeyRow>(sqlx::AssertSqlSafe(sql))
         .bind(key_hash)
         .fetch_optional(pool)
         .await?)
